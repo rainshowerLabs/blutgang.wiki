@@ -71,6 +71,14 @@ LA 35330012.25
 
 ### Cached request
 
+```bash
+Request time: 4.292µs
+Request time: 6.917µs
+Request time: 4.375µs
+```
+
+A request produces only `Request time` if it's queried from the cache.
+
 ### Health and status
 You will occasionally see the following output that relates to the health of your RPC endpoints and the network:
 ```bash
