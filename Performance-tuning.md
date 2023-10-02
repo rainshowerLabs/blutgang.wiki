@@ -1,0 +1,1 @@
+Blutgang is designed to have insanely fast caching and load balancing. Out of the box with no performance tuning, it's up to 3x faster than its competitors. However we can push it even further. In this section we'll go over both general OS level, as well as blutgang specific tweaks we can make to decrease access time and improve performance.
