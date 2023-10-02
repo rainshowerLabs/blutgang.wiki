@@ -69,7 +69,7 @@ ZFS on FreeBSD has been noted to perform nominally, although we offer no support
 
 #### Turning barriers off
 
-Ext4 enables write barriers by default. It ensures that file system metadata is correctly written and ordered on disk, even when write caches lose power. This goes with a performance cost especially for applications that use fsync heavily or create and delete many small files. For disks that have a write cache that is battery-backed in one way or another, disabling barriers may safely improve performance.
+Ext4 enables write barriers by default. It ensures that file system metadata is correctly written and ordered on disk, even when write caches lose power. This goes with a performance cost especially for applications that use fsync heavily, like databases. 
 
 To turn barriers off, add the option barrier=0 to the desired filesystem. For example: 
 
