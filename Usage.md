@@ -55,3 +55,29 @@ Removing stale entries from the cache...
 ```
 
 You can now use Blutgang by forwarding your RPC requests to the address provided in the config! In this case: `127.0.0.1:3000`.
+
+## Interpreting output
+### Uncached request
+
+An uncached request forwarded to blutgang will produce the following output:
+```bash
+Forwarding to: https://eth.llamarpc.com
+Request time: 30.602093ms
+LA 35330012.25
+```
+- `Forwarding to`: RPC we're sending request to
+- `Request time`: Time between sending the request, blutgang processing it, and sending it back
+- `LA`: Latency average for that RPC in microseconds.
+
+### Cached request
+
+### Health and status
+You will occasionally see the following output that relates to the health of your RPC endpoints and the network:
+```bash
+Checking RPC health... OK!
+New finalized block!
+Removing stale entries from the cache...
+```
+- `Checking RPC health...`: Blutgang will occasionally check if your nodes are responsive and following the tip of the chain. The period for this check is specified in the config
+- `New finalized block!`: A new block has been finalized, meaning that everything before it can not be reorged. Blutgang will delete all stale entries in it's reorg hash storage, freeing up memory.
+- `Reorg detected!`: The chain has been reorged, meaning its state has changed. Blutgang will revert all unfinalized changes made to the database to compensate.
