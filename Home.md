@@ -8,7 +8,7 @@ Designed to speed up RPC access by splitting up load between multiple RPCs, and 
 
 # Sections
 - [Getting started](https://github.com/rainshowerLabs/blutgang/wiki/Getting-started): Get started with Blutgang.
-- Usage: Setting up and using Blutgang.
+- [Usage](https://github.com/rainshowerLabs/blutgang/wiki/Usage): Setting up and using Blutgang.
 - Performance tuning: Squeeze out as much performance from your machine and Blutgang.
 - Functionality: Learn how Blutgang works at a low level. Sort of an annotated lite-spec.
 - Using in production: How to set up Blutgang for use in a production environment.
