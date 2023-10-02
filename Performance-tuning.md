@@ -48,6 +48,8 @@ etc).
 
 ## Networking
 
+Generally, most distros have sane defaults when it comes to networking. Going for the absolute minimum latency, may cause regressions due to other parts of the stack being negatively affected by the changes.
+
 When tuning network performance for low latency, the goal is to have IRQs be serviced on the same
 core or socket that is currently executing the application that is interested in the network packet. This
 increases CPU cache hit-rate and avoids using the inter-processor link.
@@ -60,7 +62,7 @@ The irqbalance service should to be enabled by default on most distros.
 
 ## Filesystem
 
-Most Linux distors come with sane ext4 defaults. It is not recommended to use ZFS on Linux as it may increase Blutgang DB access latency. 
+Most Linux distors come with sane ext4 defaults. It is not recommended to use OpenZFS on Linux as it may increase Blutgang DB access latency. 
 ZFS on FreeBSD has been noted to perform nominally, although we offer no support for it.
 
 ### Unsafe ext4 tweaks
