@@ -43,7 +43,6 @@ etc).
 - Verify that power management settings are correct.
 - Stop all unnecessary services/processes.
 - Unload unnecessary kernel modules (for instance, iptables/netfilter).
-- Reboot with low-latency kernel command line.
 - Perform baseline latency tests.
 - Iterate, making isolated tuning changes, testing in between each change.
 
@@ -63,6 +62,29 @@ The irqbalance service should to be enabled by default on most distros.
 
 Most Linux distors come with sane ext4 defaults. It is not recommended to use ZFS on Linux as it may increase Blutgang DB access latency. 
 ZFS on FreeBSD has been noted to perform nominally, although we offer no support for it.
+
+### Unsafe ext4 tweaks
+
+**_Warning:_** Changing the following options may cause filesystem corruption and loss of data. Only change them if you know what you're doing.
+
+#### Turning barriers off
+
+Ext4 enables write barriers by default. It ensures that file system metadata is correctly written and ordered on disk, even when write caches lose power. This goes with a performance cost especially for applications that use fsync heavily or create and delete many small files. For disks that have a write cache that is battery-backed in one way or another, disabling barriers may safely improve performance.
+
+To turn barriers off, add the option barrier=0 to the desired filesystem. For example: 
+
+```
+/etc/fstab
+
+/dev/sda5    /    ext4    defaults,barrier=0    0    1
+```
+
+#### Disabling journaling
+
+Disabling the journal with ext4 can be done with the following command on an unmounted disk: 
+```
+tune2fs -O "^has_journal" /dev/sdXn
+```
 
 ## Scheduler
 
