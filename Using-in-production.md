@@ -8,6 +8,6 @@ In order to use Blutgang without having to provide free access to the entire bac
 
 Out of the box, Blutgang _should not be used exposed directly to the internet_.
 
-If you are using Blutgang built from the public AGPLv3 branch, it will terminate the process upon receiving a HTTP request that contains `blutgang_quit` anywhere. The commercial branch and prebuilt binaries contain this check removed.
+If you are using Blutgang built from the public AGPLv3 branch, it will terminate the process upon receiving a HTTP request that contains `blutgang_quit` anywhere. The commercial branch and prebuilt binaries have this check removed.
 
 Blutgang offers no native SSL support, we recommend setting up a NGINX reverse proxy for SSL.
