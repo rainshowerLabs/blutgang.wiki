@@ -39,3 +39,19 @@ To use the config file, use the -c/--config option pointing to the path of a con
 blutgang -c ./config.toml
 ```
 If you prefer to use command line arguments, you can find the equivalent CLI options using `blutgang --help`. This is not recommended as you cannot configure individual RPC access settings.
+
+# Using blutgang
+
+If Blutgang started successfully, you will see output similar to this:
+```bash
+Using config file at ./config.toml...
+Sorting RPCs by latency...
+https://eth.llamarpc.com: 40414699.6ns
+http://redacted:8945: 64087717.5ns
+https://eth-mainnet.g.alchemy.com/v2/redacted: 194172905.3ns
+Bound to: 127.0.0.1:3000
+Reorg detected!
+Removing stale entries from the cache...
+```
+
+You can now use Blutgang by forwarding your RPC requests to the address provided in the config! In this case: `127.0.0.1:3000`.
