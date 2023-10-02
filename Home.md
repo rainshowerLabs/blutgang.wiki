@@ -7,7 +7,8 @@ Blutgang is a blazing fast load balancer and cache for Ethereum JSON-RPC.
 Designed to speed up RPC access by splitting up load between multiple RPCs, and caching requests in it's database, it improves RPC access times by more than ~240x.
 
 # Sections
-- Getting started: Get started with Blutgang
-- Usage: Setting up and using Blutgang
-- Performance tuning: Squeeze out as much performance from your machine and Blutgang
-- Commercial and non-personal usage: Notes on the License used by Blutgang
+- [Getting started](https://github.com/rainshowerLabs/blutgang/wiki/Getting-started): Get started with Blutgang.
+- Usage: Setting up and using Blutgang.
+- Performance tuning: Squeeze out as much performance from your machine and Blutgang.
+- Functionality: Learn how Blutgang works at a low level. Sort of an annotated lite-spec.
+- Using in production: How to set up Blutgang for use in a production environment.
