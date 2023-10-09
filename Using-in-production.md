@@ -2,7 +2,9 @@
 
 Blutgang is licensed under the AGPLv3 license. This means that you are required by law to provide the source code of Blutgang, and everything that relies on it.  
 
-In order to use Blutgang without having to provide free access to the entire backend source code, [please contact](https://rainshower.cloud/) us for commercial licensing and support.
+In order to use Blutgang without having to provide free access to the entire backend source code, [please contact](https://rainshower.cloud/) us for commercial support.   
+
+If you are a public goods project, that requires a different license in order to incorporate Blutgang, feel free to reach out to us to arrange alternative license options.
 
 # Production use
 
