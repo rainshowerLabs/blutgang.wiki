@@ -92,6 +92,18 @@ tune2fs -O "^has_journal" /dev/sdXn
 
 (todo)
 
-## CPU topology, NUMA and memory
+## CPU, topology, NUMA and memory
+
+Blutgang abuses x86_64 ISA extensions (Specifically `sse4.2` and `avx2`). We support and offer official aarch64 builds, but you might find them lacking in performance.  
+
+AMD and Intel processors offer different performance tradeoffs. AMD CPUs generally have more cache than their Intel counterparts. However, due to it's chiplet design latency to access said cache is much higher. Cache misses are more costly on AMD but should happen less frequently.
+
+### Memory
+
+Besides running as few background processes as possible, there isn't much we can do to improve memory performance. The best way to extract performance from Blutgang's in memory cache is to use the best RAM available.  
+
+Blutgang does not currently support hugepages. When support gets added, a guide on how to utilize it will be posted here.
+
+### Pinning
 
 (todo)
