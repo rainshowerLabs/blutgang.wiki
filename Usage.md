@@ -10,6 +10,22 @@ health_check = true # Enable health checking
 ttl = 300 # Acceptable time to wait for a response in ms
 health_check_ttl = 12000 # Time between health checks in ms
 
+# Note: the admin namespace contains volatile functions and
+# should not be exposed publicly.
+[admin]
+# Enable the admin namespace
+enabled = false
+# Address for the admin RPC
+address = "127.0.0.1:5715"
+# Only allow read-only methods
+# Recommended `true` unless you 100% need write methods
+readonly = true
+# Enable the use of JWT for auth
+# Should be on if exposing to the internet
+jwt = false
+# jwt token
+token = ""
+
 # Sled config
 # Sled is the database we use for our cache, for more info check their docs
 [sled]
