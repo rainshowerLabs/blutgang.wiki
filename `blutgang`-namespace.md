@@ -66,6 +66,7 @@ curl localhost:5715 \
   -X POST \            
   -H "Content-Type: application/json" \
   --data '{"method":"blutgang_ttl","id":1,"jsonrpc":"2.0"}'
+```
 
 ### `blutgang_health_check_ttl`
 Returns the current `blutgang_health_check_ttl`. Controls when requests to RPCs inside the health check time out.
@@ -76,6 +77,7 @@ curl localhost:5715 \
   -X POST \            
   -H "Content-Type: application/json" \
   --data '{"method":"blutgang_ttl","id":1,"jsonrpc":"2.0"}'
+```
 
 ## Write
 
@@ -88,6 +90,7 @@ curl localhost:5715 \
   -X POST \            
   -H "Content-Type: application/json" \
   --data '{"method":"blutgang_quit","id":1,"jsonrpc":"2.0"}'
+```
 
 ### `blutgang_flush_cache`
 Flushes sled to disk.
@@ -98,6 +101,7 @@ curl localhost:5715 \
   -X POST \            
   -H "Content-Type: application/json" \
   --data '{"method":"blutgang_flush_cache","id":1,"jsonrpc":"2.0"}'
+```
 
 ### `blutgang_set_ttl`
 Sets the ttl. Takes in the the ttl in milliseconds as an argument.
@@ -108,6 +112,7 @@ curl localhost:5715 \
   -X POST \            
   -H "Content-Type: application/json" \
   --data '{"method":"blutgang_set_ttl","id":1,"jsonrpc":"2.0" , "params": [100]}'
+```
 
 ### `blutgang_set_health_check_ttl`
 Sets the health_check_ttl. Takes in the the health_check_ttl in milliseconds as an argument.
@@ -118,7 +123,7 @@ curl localhost:5715 \
   -X POST \            
   -H "Content-Type: application/json" \
   --data '{"method":"blutgang_set_health_check_ttl","id":1,"jsonrpc":"2.0" , "params": [100]}'
-
+```
 
 ### `blutgang_add_to_rpc_list`
 Adds an RPC to the current active pool of RPCs. Takes in the URL, max consecutive, and MA length as arguments.
@@ -129,6 +134,7 @@ curl localhost:5715 \
   -X POST \            
   -H "Content-Type: application/json" \
   --data '{"method":"blutgang_add_to_rpc_list","id":1,"jsonrpc":"2.0" , "params": ["http://example.com", 5, 10]}'
+```
 
 ### `blutgang_add_to_poverty_list`
 Adds an RPC to the inactive pool of RPCs. Takes in the URL, max consecutive, and MA length as arguments.
@@ -139,6 +145,7 @@ curl localhost:5715 \
   -X POST \            
   -H "Content-Type: application/json" \
   --data '{"method":"blutgang_add_to_poverty_list","id":1,"jsonrpc":"2.0" , "params": ["http://example.com", 5, 10]}'
+```
 
 ### `blutgang_remove_from_rpc_list`
 Removes an RPC from the active RPC pool. Takes in the index of the RPC as an argument. Does not move it from the inactive pool.
@@ -149,7 +156,7 @@ curl localhost:5715 \
   -X POST \            
   -H "Content-Type: application/json" \
   --data '{"method":"blutgang_remove_from_rpc_list","id":1,"jsonrpc":"2.0" , "params": [1]}'
-
+```
 
 ### `blutgang_remove_from_poverty_list`
 Removes an RPC from the inactive RPC pool. Takes in the index of the RPC as an argument. Does not move it to the active pool.
