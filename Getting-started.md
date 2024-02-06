@@ -81,4 +81,6 @@ Options:
 ```
 Congrats! You have Blutgang installed properly!
 
-To learn how to configure Blutgang, check out the [next section]().
+## Additional notes
+
+Blutgang uses `sled`, an embedded KV database. Make sure you have enough storage to cache incoming querries
