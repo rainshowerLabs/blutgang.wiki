@@ -9,17 +9,17 @@ do_clear = false
 # Where to bind blutgang to
 address = "127.0.0.1:3000"
 # Moving average length for the latency
-ma_length = 10
+ma_length = 100
 # Sort RPCs by latency on startup. Recommended to leave on.
 sort_on_startup = true
 # Enable health checking
 health_check = true
 # Acceptable time to wait for a response in ms
-ttl = 300
+ttl = 30
 # How many times to retry a request before giving up
 max_retries = 32
 # Time between health checks in ms
-health_check_ttl = 12000
+health_check_ttl = 1250
 
 # Note: the admin namespace contains volatile functions and
 # should not be exposed publicly.
@@ -35,7 +35,7 @@ readonly = true
 # Should be on if exposing to the internet
 jwt = false
 # jwt token
-token = ""
+key = ""
 
 # Sled config
 # Sled is the database we use for our cache, for more info check their docs
@@ -44,29 +44,27 @@ token = ""
 db_path = "./blutgang-cache"
 # sled mode. Can be HighThroughput/LowSpace
 mode = "HighThroughput"
-# Cache size in bytes. Doesn't matter too much as you OS should also be caching.
+# Cache size in bytes.
 cache_capacity = 1000000000
 # Use zstd compression. Reduces size 60-70%,
-# and increases CPU and latency by around 10% for db writes and 2% for reads
+# and increases CPU and latency by around 10% for db writes and 2% for reads.
+# If storage constrained, it's fine to have it be on.
 compression = false
 # Print DB profile when dropped. Doesn't do anything for now.
 print_profile = false
 # Frequency of flushes in ms
 flush_every_ms = 24000
 
-[llama]
-url = "https://eth.llamarpc.com" # RPC url
-# The maximum ammount of time we can use this rpc in a row.
-max_consecutive = 15
-# Max ammount of querries per second. Doesn't do anything for now.
-max_per_second = 0
+# Add seperate RPCs as TOML tables
+# DO NOT name an rpc `blutgang`, `admin`, or `sled`
 
-[ankr]
-url = "https://rpc.ankr.com/eth" # RPC url
+[merkle]
+url = "https://eth.merkle.io"
+ws_url = "wss://eth.merkle.io"
 # The maximum ammount of time we can use this rpc in a row.
-max_consecutive = 5
-# Max ammount of querries per second. Doesn't do anything for now.
-max_per_second = 0
+max_consecutive = 150
+# Max ammount of querries per second.
+max_per_second = 200
 ```
 To use the config file, use the -c/--config option pointing to the path of a config file:
 ```bash
