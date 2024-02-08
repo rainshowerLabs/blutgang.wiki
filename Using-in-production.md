@@ -1,15 +1,11 @@
 # Notes on the license
 
-Blutgang is licensed under the AGPLv3 license. This means that you are required by law to provide the source code of Blutgang, and everything that relies on it.  
+Blutgang is licensed under the FSL license. This means you are allowed to use Blutgang for internal use, non-commercial use, as well as using for any non-competing Rainshower Labs product. Please read the license for full information, or if unsure, contact us.
 
-In order to use Blutgang without having to provide free access to the entire backend source code, [please contact](https://rainshower.cloud/) us for commercial support.   
-
-If you are a public goods project, that requires a different license in order to incorporate Blutgang, feel free to reach out to us to arrange alternative license options.
+If the FSL is incompatible for your use case, contact us for a commercial license, which includes: alternative licensing under Apache/3BSD, boutique support, and everything you need to get Blutgang running on your infra!
 
 # Production use
 
 Out of the box, Blutgang _should not be used exposed directly to the internet_.
 
-If you are using Blutgang built from the public AGPLv3 branch, it will terminate the process upon receiving a HTTP request that contains `blutgang_quit` anywhere. The commercial branch and prebuilt binaries have this check removed.
-
-Blutgang offers no native SSL support, we recommend setting up a NGINX reverse proxy for SSL.
+Blutgang offers no native SSL support. Blutgang also does not internally rate limit users. Please make sure to configure rate limiting and SSL upstream from Blutgang. We recommend setting up a NGINX reverse proxy for SSL. Rate limitng can also be done via NGINX, but depending on how/who you're exposing Blutgang to, other alternatives may be more well suited.
