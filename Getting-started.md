@@ -9,15 +9,13 @@ cargo install blutgang
 ``` 
 ## Docker
 
-Using docker with blutgang will impact performance by ~2-10%. Because of this we don't recommend docker where performance is critical. 
-
 For the latest stable version, pull the `latest` tag:
 ```bash
 docker pull makemake1337/blutgang:latest
 ```
-Tags for individual versions are also available. For version `0.1.0`:
+Tags for individual versions are also available. For version `0.3.1`:
 ```bash
-docker pull makemake1337/blutgang:0.1.0
+docker pull makemake1337/blutgang:0.3.1
 ```
 You must provide a config file to the docker container, as well as expose the port specified. Example:   
 ```bash
@@ -83,4 +81,5 @@ Congrats! You have Blutgang installed properly!
 
 ## Additional notes
 
-Blutgang uses `sled`, an embedded KV database. Make sure you have enough storage to cache incoming querries
+Blutgang uses `sled`, an embedded KV database. Make sure you have enough storage to cache incoming queries.
+If you're using docker w/ k8s, it's recommended to set up a PVC.
