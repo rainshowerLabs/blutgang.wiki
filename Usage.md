@@ -18,8 +18,12 @@ health_check = true
 ttl = 30
 # How many times to retry a request before giving up
 max_retries = 32
+# Block time in ms, used as a sanity check when not receiving subscriptions
+expected_block_time = 13000
 # Time between health checks in ms
-health_check_ttl = 1250
+health_check_ttl = 400
+# Supress the health check running info messages
+supress_rpc_check = false
 
 # Note: the admin namespace contains volatile functions and
 # should not be exposed publicly.
@@ -55,15 +59,15 @@ print_profile = false
 # Frequency of flushes in ms
 flush_every_ms = 24000
 
-# Add seperate RPCs as TOML tables
+# Add separate RPCs as TOML tables
 # DO NOT name an rpc `blutgang`, `admin`, or `sled`
 
 [merkle]
 url = "https://eth.merkle.io"
 ws_url = "wss://eth.merkle.io"
-# The maximum ammount of time we can use this rpc in a row.
+# The maximum amount of time we can use this rpc in a row.
 max_consecutive = 150
-# Max ammount of querries per second.
+# Max amount of queries per second.
 max_per_second = 200
 ```
 To use the config file, use the -c/--config option pointing to the path of a config file:
