@@ -13,9 +13,9 @@ For the latest stable version, pull the `latest` tag:
 ```bash
 docker pull makemake1337/blutgang:latest
 ```
-Tags for individual versions are also available. For version `0.3.1`:
+Tags for individual versions are also available. For version `0.3.2`:
 ```bash
-docker pull makemake1337/blutgang:0.3.1
+docker pull makemake1337/blutgang:0.3.2
 ```
 You must provide a config file to the docker container, as well as expose the port specified. Example:   
 ```bash
