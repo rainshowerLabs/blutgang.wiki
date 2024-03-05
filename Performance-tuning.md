@@ -12,20 +12,22 @@ There is no *golden* `ttl` value which you should set. It should be set to the h
 
 It's recommended that you experiment with your setup to find the value that's right for you. For nodes that run on the same machine as Blutgang, the average latency is around ~8ms. For remote nodes it can be as high as ~150ms.
 
-## `max_consecutive`
-
-`max_consecutive` is an option that limits consecutive RPC querries to a node. It is either a global value if set via the CLI, or per individual RPC if using the config file. For reference, this is how a RPC looks like in the config:
+## `max_consecutive` and `max_per_second`
 
 ```toml
 [llama]
 url = "https://eth.llamarpc.com" # RPC url
 max_consecutive = 10 # The maximum amount of time we can use this RPC in a row.
-max_per_second = 0 # Max ammount of queries per second. Note: Does nothing ATM
+max_per_second = 100 # Max ammount of queries per second.
 ```
 
-`max_consecutive` gives us the option to adjust load on a per RPC basis, so no RPC gets too overwhelmed. This is especially important if you are using RPC endpoints provided by third parties that will you.
+`max_consecutive` is an option that limits consecutive RPC querries to a node. It is either a global value if set via the CLI, or per individual RPC if using the config file.  
 
-As with `ttl`, there is no golden value for `max_consecutive`. For free public RPC endpoints, you generally don't want values higher than 10. For nodes you have direct access to, it's entirely dependent on what kind of specs it has and what it can handle. You will need to run load testing scripts to fine tune it. We recommend the `spam.py` script inside of the main Blutgang repository and [cryo](https://github.com/paradigmxyz/cryo).
+`max_per_second` is an optimistic limit to how much a node can be called per second. This means that blutgang will honor `max_per_second` unless no other RPCs are available. For example, if blutgang has access to only 1 healthy RPC and is receiving more than the specified `max_per_second` it will not drop or delay any request, forwarding them straight to the node.
+
+`max_consecutive` and `max_per_second` give us options to adjust load on a per RPC basis, so no RPC gets too overwhelmed.
+
+As with `ttl`, there is no golden value for `max_consecutive` or `max_per_second`. Both of these depend on what your hardware/node software can handle.
 
 # System tuning
 
