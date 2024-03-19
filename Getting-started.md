@@ -22,6 +22,10 @@ You must provide a config file to the docker container, as well as expose the po
 docker run -v /full/path/to/config.toml:/app/config.toml --network host makemake1337/blutgang
 ```
 
+### Helm charts
+
+Helm charts for blutgang are available [here](https://github.com/ethpandaops/ethereum-helm-charts/tree/master/charts/blutgang), courtesy of the ethpandaops team!
+
 ## Prebuilt binaries
 Prebuilt binaries are available on the [release page](https://github.com/rainshowerLabs/blutgang/releases).
 
