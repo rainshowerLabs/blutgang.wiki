@@ -13,3 +13,7 @@ Something to keep in mind is that slots != blocks. While consensus layer slots a
 If a node ever enters an unhealthy state, it will be removed from the active pool. This process also includes removing all of its WebSockets subscriptions to a healthy node. This process is completely automatic for the end user and requires no action.
 
 If no subscription was received in the window of the expected block time, Blutgang will assume that something went wrong. It will intensify the health checks and stop rewriting until it receives a new block. When things return to a nominal state, Blutgang will start rewriting again.
+
+## WebSockets and unreliable nodes
+
+WebSockets are great because theyre fast and allow for full duplex comms. They also have very weak delivery guarantees compared to http. Because of this, if you're using WebSockets with very unreliable nodes (free public nodes over bad connections), Blutgang may be forced to do more work than it should. Blutgang *should* be able to recover from pretty much any state, but in the case where the infra is unreliable it would be less trouble to not use websockets.
